@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { availability, createBooking, myBookings, cancelBooking } from '../controllers/bookingController.js';
+import { protect } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.get('/availability', asyncHandler(availability));
+router.post('/', protect, asyncHandler(createBooking));
+router.get('/my', protect, asyncHandler(myBookings));
+router.patch('/:id/cancel', protect, asyncHandler(cancelBooking));
+export default router;
